@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMIRANE EXPRESS - Générateur de Ticket</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-logo-container">
+            <img src="logo.png" alt="Logo Amirane Express" class="main-logo">
+        </div>
+        <form id="deliveryForm" class="card">
+            <h2 class="card-title"><i class="fas fa-box-open"></i> Détails de la Livraison</h2>
+            
+            <fieldset>
+                <legend><i class="fas fa-user-tie"></i> Expéditeur</legend>
+                <div class="form-group">
+                    <label for="senderName"><i class="fas fa-user"></i> Nom:</label>
+                    <input type="text" id="senderName" value="test" required>
+                </div>
+                <div class="form-group">
+                    <label for="senderPhone"><i class="fas fa-phone"></i> Téléphone:</label>
+                    <input type="tel" id="senderPhone" value="0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="senderWilaya"><i class="fas fa-map-marker-alt"></i> Wilaya:</label>
+                    <select id="senderWilaya" required>
+                        <option value="Adrar">Adrar</option>
+                        <option value="Chlef">Chlef</option>
+                        <option value="Laghouat">Laghouat</option>
+                        <option value="Oum El Bouaghi">Oum El Bouaghi</option>
+                        <option value="Batna">Batna</option>
+                        <option value="Béjaïa">Béjaïa</option>
+                        <option value="Biskra">Biskra</option>
+                        <option value="Béchar">Béchar</option>
+                        <option value="Blida">Blida</option>
+                        <option value="Bouira">Bouira</option>
+                        <option value="Tamanrasset">Tamanrasset</option>
+                        <option value="Tébessa">Tébessa</option>
+                        <option value="Tlemcen">Tlemcen</option>
+                        <option value="Tiaret">Tiaret</option>
+                        <option value="Tizi Ouzou">Tizi Ouzou</option>
+                        <option value="Alger">Alger</option>
+                        <option value="Djelfa">Djelfa</option>
+                        <option value="Jijel">Jijel</option>
+                        <option value="Sétif">Sétif</option>
+                        <option value="Saïda">Saïda</option>
+                        <option value="Skikda">Skikda</option>
+                        <option value="Sidi Bel Abbès">Sidi Bel Abbès</option>
+                        <option value="Annaba">Annaba</option>
+                        <option value="Guelma">Guelma</option>
+                        <option value="Constantine">Constantine</option>
+                        <option value="Médéa">Médéa</option>
+                        <option value="Mostaganem">Mostaganem</option>
+                        <option value="M'Sila">M'Sila</option>
+                        <option value="Mascara">Mascara</option>
+                        <option value="Ouargla">Ouargla</option>
+                        <option value="Oran">Oran</option>
+                        <option value="El Bayadh">El Bayadh</option>
+                        <option value="Illizi">Illizi</option>
+                        <option value="Bordj Bou Arréridj">Bordj Bou Arréridj</option>
+                        <option value="Boumerdès">Boumerdès</option>
+                        <option value="El Tarf">El Tarf</option>
+                        <option value="Tindouf">Tindouf</option>
+                        <option value="Tissemsilt">Tissemsilt</option>
+                        <option value="El Oued">El Oued</option>
+                        <option value="Khenchela">Khenchela</option>
+                        <option value="Souk Ahras">Souk Ahras</option>
+                        <option value="Tipaza">Tipaza</option>
+                        <option value="Mila">Mila</option>
+                        <option value="Aïn Defla">Aïn Defla</option>
+                        <option value="Naâma">Naâma</option>
+                        <option value="Aïn Témouchent">Aïn Témouchent</option>
+                        <option value="Ghardaïa">Ghardaïa</option>
+                        <option value="Relizane">Relizane</option>
+                        <option value="Timimoun">Timimoun</option>
+                        <option value="Bordj Badji Mokhtar">Bordj Badji Mokhtar</option>
+                        <option value="Ouled Djellal">Ouled Djellal</option>
+                        <option value="Béni Abbès">Béni Abbès</option>
+                        <option value="In Salah">In Salah</option>
+                        <option value="In Guezzam">In Guezzam</option>
+                        <option value="Touggourt">Touggourt</option>
+                        <option value="Djanet">Djanet</option>
+                        <option value="El M'Ghaïer">El M'Ghaïer</option>
+                        <option value="El Meniaa">El Meniaa</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend><i class="fas fa-user"></i> Destinataire</legend>
+                <div class="form-group">
+                    <label for="receiverName"><i class="fas fa-user"></i> Nom:</label>
+                    <input type="text" id="receiverName" value="test" required>
+                </div>
+                <div class="form-group">
+                    <label for="receiverPhone"><i class="fas fa-phone"></i> Numéro de téléphone:</label>
+                    <input type="tel" id="receiverPhone" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="receiverWilaya"><i class="fas fa-map-marker-alt"></i> Wilaya:</label>
+                    <select id="receiverWilaya" required>
+                        <option value="Adrar">Adrar</option>
+                        <option value="Chlef">Chlef</option>
+                        <option value="Laghouat">Laghouat</option>
+                        <option value="Oum El Bouaghi">Oum El Bouaghi</option>
+                        <option value="Batna">Batna</option>
+                        <option value="Béjaïa">Béjaïa</option>
+                        <option value="Biskra">Biskra</option>
+                        <option value="Béchar">Béchar</option>
+                        <option value="Blida">Blida</option>
+                        <option value="Bouira">Bouira</option>
+                        <option value="Tamanrasset">Tamanrasset</option>
+                        <option value="Tébessa">Tébessa</option>
+                        <option value="Tlemcen">Tlemcen</option>
+                        <option value="Tiaret">Tiaret</option>
+                        <option value="Tizi Ouzou">Tizi Ouzou</option>
+                        <option value="Alger">Alger</option>
+                        <option value="Djelfa">Djelfa</option>
+                        <option value="Jijel">Jijel</option>
+                        <option value="Sétif">Sétif</option>
+                        <option value="Saïda">Saïda</option>
+                        <option value="Skikda">Skikda</option>
+                        <option value="Sidi Bel Abbès">Sidi Bel Abbès</option>
+                        <option value="Annaba">Annaba</option>
+                        <option value="Guelma">Guelma</option>
+                        <option value="Constantine">Constantine</option>
+                        <option value="Médéa">Médéa</option>
+                        <option value="Mostaganem">Mostaganem</option>
+                        <option value="M'Sila">M'Sila</option>
+                        <option value="Mascara">Mascara</option>
+                        <option value="Ouargla">Ouargla</option>
+                        <option value="Oran">Oran</option>
+                        <option value="El Bayadh">El Bayadh</option>
+                        <option value="Illizi">Illizi</option>
+                        <option value="Bordj Bou Arréridj">Bordj Bou Arréridj</option>
+                        <option value="Boumerdès">Boumerdès</option>
+                        <option value="El Tarf">El Tarf</option>
+                        <option value="Tindouf">Tindouf</option>
+                        <option value="Tissemsilt">Tissemsilt</option>
+                        <option value="El Oued">El Oued</option>
+                        <option value="Khenchela">Khenchela</option>
+                        <option value="Souk Ahras">Souk Ahras</option>
+                        <option value="Tipaza">Tipaza</option>
+                        <option value="Mila">Mila</option>
+                        <option value="Aïn Defla">Aïn Defla</option>
+                        <option value="Naâma">Naâma</option>
+                        <option value="Aïn Témouchent">Aïn Témouchent</option>
+                        <option value="Ghardaïa">Ghardaïa</option>
+                        <option value="Relizane">Relizane</option>
+                        <option value="Timimoun">Timimoun</option>
+                        <option value="Bordj Badji Mokhtar">Bordj Badji Mokhtar</option>
+                        <option value="Ouled Djellal">Ouled Djellal</option>
+                        <option value="Béni Abbès">Béni Abbès</option>
+                        <option value="In Salah">In Salah</option>
+                        <option value="In Guezzam">In Guezzam</option>
+                        <option value="Touggourt">Touggourt</option>
+                        <option value="Djanet">Djanet</option>
+                        <option value="El M'Ghaïer">El M'Ghaïer</option>
+                        <option value="El Meniaa">El Meniaa</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend><i class="fas fa-cubes"></i> Détails du Colis</legend>
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-info-circle"></i> Description du contenu:</label>
+                    <input type="text" id="description" value="test" required>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryType"><i class="fas fa-truck-loading"></i> Type de livraison:</label>
+                    <select id="deliveryType" required>
+                        <option value="domicile" selected>Domicile</option>
+                        <option value="bureau">Bureau</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryWilaya"><i class="fas fa-map-marked-alt"></i> Wilaya de Livraison:</label>
+                    <select id="deliveryWilaya" required>
+                        <option value="Adrar">Adrar</option>
+                        <option value="Chlef">Chlef</option>
+                        <option value="Laghouat">Laghouat</option>
+                        <option value="Oum El Bouaghi">Oum El Bouaghi</option>
+                        <option value="Batna">Batna</option>
+                        <option value="Béjaïa">Béjaïa</option>
+                        <option value="Biskra">Biskra</option>
+                        <option value="Béchar">Béchar</option>
+                        <option value="Blida">Blida</option>
+                        <option value="Bouira">Bouira</option>
+                        <option value="Tamanrasset">Tamanrasset</option>
+                        <option value="Tébessa">Tébessa</option>
+                        <option value="Tlemcen">Tlemcen</option>
+                        <option value="Tiaret">Tiaret</option>
+                        <option value="Tizi Ouzou">Tizi Ouzou</option>
+                        <option value="Alger">Alger</option>
+                        <option value="Djelfa">Djelfa</option>
+                        <option value="Jijel">Jijel</option>
+                        <option value="Sétif">Sétif</option>
+                        <option value="Saïda">Saïda</option>
+                        <option value="Skikda">Skikda</option>
+                        <option value="Sidi Bel Abbès">Sidi Bel Abbès</option>
+                        <option value="Annaba">Annaba</option>
+                        <option value="Guelma">Guelma</option>
+                        <option value="Constantine">Constantine</option>
+                        <option value="Médéa">Médéa</option>
+                        <option value="Mostaganem">Mostaganem</option>
+                        <option value="M'Sila">M'Sila</option>
+                        <option value="Mascara">Mascara</option>
+                        <option value="Ouargla">Ouargla</option>
+                        <option value="Oran">Oran</option>
+                        <option value="El Bayadh">El Bayadh</option>
+                        <option value="Illizi">Illizi</option>
+                        <option value="Bordj Bou Arréridj">Bordj Bou Arréridj</option>
+                        <option value="Boumerdès">Boumerdès</option>
+                        <option value="El Tarf">El Tarf</option>
+                        <option value="Tindouf">Tindouf</option>
+                        <option value="Tissemsilt">Tissemsilt</option>
+                        <option value="El Oued">El Oued</option>
+                        <option value="Khenchela">Khenchela</option>
+                        <option value="Souk Ahras">Souk Ahras</option>
+                        <option value="Tipaza">Tipaza</option>
+                        <option value="Mila">Mila</option>
+                        <option value="Aïn Defla">Aïn Defla</option>
+                        <option value="Naâma">Naâma</option>
+                        <option value="Aïn Témouchent">Aïn Témouchent</option>
+                        <option value="Ghardaïa">Ghardaïa</option>
+                        <option value="Relizane">Relizane</option>
+                        <option value="Timimoun">Timimoun</option>
+                        <option value="Bordj Badji Mokhtar">Bordj Badji Mokhtar</option>
+                        <option value="Ouled Djellal">Ouled Djellal</option>
+                        <option value="Béni Abbès">Béni Abbès</option>
+                        <option value="In Salah">In Salah</option>
+                        <option value="In Guezzam">In Guezzam</option>
+                        <option value="Touggourt">Touggourt</option>
+                        <option value="Djanet">Djanet</option>
+                        <option value="El M'Ghaïer">El M'Ghaïer</option>
+                        <option value="El Meniaa">El Meniaa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryAddress"><i class="fas fa-home"></i> Adresse de Livraison:</label>
+                    <input type="text" id="deliveryAddress" value="test" required>
+                </div>
+                <div class="form-group">
+                    <label for="articlePrice"><i class="fas fa-hand-holding-usd"></i> Prix de l'article (DA):</label>
+                    <input type="number" id="articlePrice" value="400" required>
+                </div>
+                <div class="form-group">
+                    <label for="shippingFee"><i class="fas fa-truck"></i> Frais de livraison (DA):</label>
+                    <input type="number" id="shippingFee" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="recouvrement"><i class="fas fa-money-bill-wave"></i> Recouvrement total (DA):</label>
+                    <input type="number" id="recouvrement" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="weight"><i class="fas fa-weight-hanging"></i> Poids (KG):</label>
+                    <input type="number" id="weight" value="20" required>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-file-invoice"></i> Générer le Ticket</button>
+                <button type="button" id="printBtn" class="btn btn-primary" style="display: none;"><i class="fas fa-print"></i> Imprimer le ticket</button>
+                <button type="button" id="showTarifManagerBtn" class="btn btn-secondary"><i class="fas fa-cog"></i> Gérer les Tarifs</button>
+            </div>
+        </form>
+
+        <div id="tarifManagerSection" class="card" style="display: none;">
+            <h2 class="card-title"><i class="fas fa-dollar-sign"></i> Gestion des Tarifs</h2>
+            <p class="note"><i class="fas fa-info-circle"></i> <strong>Note :</strong> Le mot de passe est "amirane".</p>
+            
+            <div class="form-group tarif-display-controls">
+                <label for="displaySenderWilaya"><i class="fas fa-map-marker-alt"></i> Wilaya de l'expéditeur :</label>
+                <select id="displaySenderWilaya"></select>
+            </div>
+            
+            <div id="tarifTableContainer">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Wilaya de Livraison</th>
+                            <th>Prix Domicile (Base / +/kg)</th>
+                            <th>Prix Bureau (Base / +/kg)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tarifsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryTicket" class="delivery-ticket" style="display: none;">
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
